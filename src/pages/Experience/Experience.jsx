@@ -1,13 +1,15 @@
 import {
+    faBoxesStacked,
     faBriefcase,
-    faBuilding,
-    faCheck,
-    faDatabase,
-    faDiagramProject,
+    faCalendarDays,
+    faCartShopping,
+    faCashRegister,
+    faChartLine,
     faLock,
-    faNetworkWired,
     faPeopleGroup,
     faServer,
+    faTags,
+    faUserGear,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import FadeInSection from "../../components/FadeInSection/FadeInSection";
@@ -19,35 +21,42 @@ import { ThemeContext } from "../../context/ThemeContext";
 // Lazy-loaded so three.js stays out of the main bundle
 const ExperienceScene = lazy(() => import("../../components/ExperienceScene/ExperienceScene"));
 
+const COMPANY = "Visnam Joint Stock Company";
+const ROLE = "Developer";
+const PERIOD = "01/2026 - 07/2026";
+const TECH_STACK = [".NET", "ASP.NET Core", "Blazor", "Entity Framework Core", "PostgreSQL"];
+
+// One card per project, all from the same job
 const workExperiences = [
     {
-        icon: faBuilding,
-        title: "Intern Developer",
-        role: "HRM (Human Resource Management) System",
-        project: "Visnam Joint Stock Company",
-        period: "03/2026 - 07/2026",
-        location: "Work Experience",
+        icon: faPeopleGroup,
+        title: "VIN-HRM",
+        subtitle: "Human Resource Management System",
+        description:
+            "An HRM system focusing on timekeeping, employee profile management and digital signing of labor contracts. Also took part in requirements analysis, business workflow design and proposing implementation solutions.",
         responsibilities: [
-            "Built RESTful APIs for organization, employee, leave, work shift and scheduling modules with ASP.NET Core & EF Core.",
-            "Worked with PostgreSQL: entity relationships, validation and EF Core migrations.",
-            "Implemented RBAC and permission-based authorization using ASP.NET Core Middleware.",
-            "Contributed to a multi-tenant architecture with separate databases per organization.",
-            "Developed employee management, shift scheduling and leave request approval workflows.",
-            "Built Blazor/Razor UIs with forms, tables, validation, API integration and file uploads.",
+            { icon: faServer, text: "Developed and maintained RESTful APIs for organization, employee, leave management, shift and work schedule modules using ASP.NET Core and EF Core." },
+            { icon: faUserGear, text: "Developed employee management features: CRUD operations, account creation, employee information management and document uploads." },
+            { icon: faCalendarDays, text: "Built shift and work schedule features, including Shift Patterns, Work Shifts and schedule assignment for employees." },
+            { icon: faLock, text: "Implemented role-based (RBAC) and permission-based authorization with ASP.NET Core Middleware to control API access." },
         ],
-        techStack: [".NET", "ASP.NET Core", "Blazor", "PostgreSQL", "EF Core", "REST API", "Git"],
+        techStack: TECH_STACK,
     },
-];
-
-const responsibilityIcons = [
-    faServer,
-    faDatabase,
-    faLock,
-    faDiagramProject,
-    faCheck,
-    faNetworkWired,
-    faBriefcase,
-    faPeopleGroup,
+    {
+        icon: faCashRegister,
+        title: "SofiPOS",
+        subtitle: "Point of Sale Management System",
+        description:
+            "A point-of-sale management system for retail stores, convenience stores, mini supermarkets, restaurants, cafés and service businesses.",
+        responsibilities: [
+            { icon: faCartShopping, text: "Developed the sales module: order creation, cart, discounts and promotions, total calculation, invoice printing and order status management." },
+            { icon: faBoxesStacked, text: "Developed the inventory module: stock receiving, issuing, stocktaking, tracking by product and branch, and low-stock alerts." },
+            { icon: faTags, text: "Built product management features: categories, selling prices, units of measure, barcodes and product variants." },
+            { icon: faPeopleGroup, text: "Developed customer management features: customer information, purchase history and loyalty points." },
+            { icon: faChartLine, text: "Built reports on revenue, orders, best-selling products and inventory by day, month and branch." },
+        ],
+        techStack: TECH_STACK,
+    },
 ];
 
 // Article with its own tilt ref, so every card in the list tilts independently
@@ -79,7 +88,7 @@ const Experience = () => {
                     </div>
                 </FadeInSection>
 
-                <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2">
+                <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
                     {workExperiences.map((item, index) => (
                         <SlideInSection
                             key={item.title}
@@ -100,31 +109,33 @@ const Experience = () => {
                                             {item.title}
                                         </h3>
                                         <p className="mt-2 text-sm font-medium text-slate-300">
-                                            {item.role}
+                                            {item.subtitle}
                                         </p>
                                         <p className="mt-1 text-sm text-slate-400">
-                                            {item.period} - {item.location}
+                                            {ROLE} | {PERIOD}
                                         </p>
                                     </div>
                                 </div>
 
                                 <div className="mb-5">
-                                    <p className="mb-2 text-sm font-bold text-white">{item.project}</p>
+                                    <p className="mb-2 text-sm font-bold text-white">{COMPANY}</p>
+                                    <p className="text-sm leading-6 text-slate-300">{item.description}</p>
                                 </div>
 
                                 <div className="mb-6">
                                     <p className="mb-3 text-sm font-bold text-white">Responsibilities:</p>
                                     <ul className="space-y-3">
-                                        {item.responsibilities.map((responsibility, responsibilityIndex) => (
+                                        {item.responsibilities.map((responsibility) => (
                                             <li
-                                                key={responsibility}
+                                                key={responsibility.text}
                                                 className="flex items-start gap-3 text-sm leading-6 text-slate-300"
                                             >
                                                 <FontAwesomeIcon
-                                                    icon={responsibilityIcons[responsibilityIndex] || faCheck}
+                                                    icon={responsibility.icon}
+                                                    fixedWidth
                                                     className="mt-1 text-slate-300"
                                                 />
-                                                <span>{responsibility}</span>
+                                                <span>{responsibility.text}</span>
                                             </li>
                                         ))}
                                     </ul>
@@ -146,20 +157,20 @@ const Experience = () => {
                             </TiltArticle>
                         </SlideInSection>
                     ))}
-
-                    <FadeInSection direction="up">
-                        <div className="h-[320px] sm:h-[420px]" aria-hidden="true">
-                            <Suspense fallback={null}>
-                                <ExperienceScene />
-                            </Suspense>
-                        </div>
-                        <div className="flex justify-center gap-6 text-xs font-semibold uppercase tracking-widest text-slate-400">
-                            <span>UI</span>
-                            <span>API</span>
-                            <span>Database</span>
-                        </div>
-                    </FadeInSection>
                 </div>
+
+                <FadeInSection direction="up">
+                    <div className="mt-8 h-[320px] sm:h-[420px]" aria-hidden="true">
+                        <Suspense fallback={null}>
+                            <ExperienceScene />
+                        </Suspense>
+                    </div>
+                    <div className="flex justify-center gap-6 text-xs font-semibold uppercase tracking-widest text-slate-400">
+                        <span>UI</span>
+                        <span>API</span>
+                        <span>Database</span>
+                    </div>
+                </FadeInSection>
             </div>
         </section>
     );

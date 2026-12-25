@@ -6,7 +6,7 @@ const DownLoadCV = () => {
     return (
         <Magnetic>
             <a
-                href="/Nguyen-Dac-Hai-CV.pdf"
+                href="/Nguyen_Dac_Hai_CV_Software_Dev_EN.pdf"
                 download
                 className="
             flex items-center justify-center gap-3

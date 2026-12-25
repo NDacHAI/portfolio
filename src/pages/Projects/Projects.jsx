@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import ProjectCard from '../../components/ProjectCard/ProjectCard';
-import { faBuildingColumns, faCalendarCheck, faSquareCheck } from '@fortawesome/free-solid-svg-icons';
+import { faBuildingColumns, faCalendarCheck } from '@fortawesome/free-solid-svg-icons';
 import FadeInSection from '../../components/FadeInSection/FadeInSection';
 import SlideInSection from '../../components/SlideInSection/SlideInSection';
 
@@ -36,22 +36,6 @@ const projectsData = [
         demoLink: '',
         codeLink: 'https://github.com/nhathoang111/KLTN',
         icon: faBuildingColumns,
-    },
-    {
-        id: 3,
-        title: 'Task Manager',
-        type: 'Front End',
-        year: 2025,
-        status: 'Completed',
-        features: [
-            'Firebase authentication and user-specific task data',
-            'CRUD tasks with priorities, due dates, and overdue tracking',
-            'Responsive dashboard with filters and task statistics',
-        ],
-        techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Firebase'],
-        demoLink: 'https://ndh-task-manager.vercel.app/',
-        codeLink: 'https://github.com/NDacHAI/Task-Manager',
-        icon: faSquareCheck,
     },
 ];
 
@@ -107,7 +91,7 @@ const Projects = () => {
                 ))}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 sm:grid-cols-2">
                 {paginated.map((p, idx) => (
                     <SlideInSection
                         key={p.id}
